@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensō · un test par jour</title>
+<meta name="description" content="Un test quotidien de logique, de vitesse et de mémoire, à comparer avec tes amis. Gratuit, pour Windows.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  /* Le style de l'appli (« Signal ») : papier crème, encre, une seule couleur vive, réservée au bouton principal. */
+  @font-face { font-family: 'Archivo'; src: url(archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root {
+    --paper: #f2efe8; --ink: #111111; --muted: #666666; --line: #d9d4ca;
+    --accent: #d23a2a; --accent-text: #c0321f;
+    font-family: 'Archivo', Arial, sans-serif; font-size: 17px; line-height: 1.55;
+    color: var(--ink); background: var(--paper); color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 28px 56px; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 14px; }
+  h1 { font-size: clamp(40px, 7vw, 64px); }
+  h2 { font-size: 28px; margin-top: 56px; }
+  h3 { font-size: 19px; margin-bottom: 6px; }
+  p { margin: 0 0 12px; }
+
+  .marque { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 56px; }
+  .marque img { width: 40px; height: 40px; }
+
+  .accroche { font-size: 21px; max-width: 34em; }
+  .telecharger { margin: 32px 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .bouton {
+    display: inline-block; background: var(--accent); color: #ffffff; text-decoration: none;
+    font-weight: 800; font-size: 20px; padding: 18px 30px; border: 2px solid var(--accent);
+  }
+  .bouton:hover, .bouton:focus-visible { background: var(--ink); border-color: var(--ink); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .details { color: var(--muted); font-size: 15px; }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+  .grille > div { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); }
+  .grille p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  ol.etapes { padding: 0; margin: 0; list-style: none; counter-reset: etape; border-top: 2px solid var(--ink); }
+  ol.etapes li { counter-increment: etape; display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  ol.etapes li::before { content: counter(etape); font-weight: 800; font-size: 24px; line-height: 1.1; }
+  .avertissement { border-left: 4px solid var(--ink); padding: 4px 0 4px 16px; margin-top: 20px; }
+  kbd { font-family: inherit; font-weight: 700; border: 1px solid var(--ink); padding: 0 6px; white-space: nowrap; }
+
+  footer { border-top: 2px solid var(--ink); margin-top: 64px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marque"><img src="icon.svg" alt="">Ensō</div>
+
+  <h1>Un test par jour.<br>Logique, vitesse, mémoire.</h1>
+  <p class="accroche">Quelques minutes chaque jour pour exercer ta tête, voir tes progrès sur un mois et comparer tes scores avec tes amis.</p>
+
+  <div class="telecharger">
+    <a class="bouton" id="telecharger" href="https://github.com/fslmpo/le-test-releases/releases/latest">Télécharger pour Windows</a>
+    <span class="details" id="details">Gratuit · Windows 10 et 11</span>
+  </div>
+  <p class="details">Une fois installé, Ensō se met à jour tout seul.</p>
+
+  <h2>Ce qu'il y a dedans</h2>
+  <div class="grille">
+    <div><h3>Le test du jour</h3><p>Quatre épreuves courtes : vitesse, logique, mémoire, et une notion à apprendre. Le format change d'un jour à l'autre.</p></div>
+    <div><h3>Le carnet</h3><p>Tes scores des 30 derniers jours, épreuve par épreuve, pour voir ce qui progresse.</p></div>
+    <div><h3>Les révisions</h3><p>Ce que tu as appris revient en questions après 3, 7 puis 21 jours, au moment où tu allais l'oublier.</p></div>
+    <div><h3>La salle et les amis</h3><p>Un classement du jour et de la semaine, entre amis ou avec tout le monde.</p></div>
+    <div><h3>Se connaître</h3><p>Des questionnaires de personnalité reconnus par la recherche, avec ce qu'ils mesurent vraiment.</p></div>
+    <div><h3>Ailleurs</h3><p>Des mini-jeux tirés d'expériences réelles, comme les photographies que Darwin montrait à ses invités en 1868.</p></div>
+  </div>
+  <p class="details" style="margin-top:16px">Chaque affirmation de l'appli renvoie à sa source : la bibliographie est dans Ensō.</p>
+
+  <h2>Installer Ensō</h2>
+  <ol class="etapes">
+    <li><span>Clique sur <strong>Télécharger pour Windows</strong> et ouvre le fichier <code>Enso-Setup</code> reçu.</span></li>
+    <li><span>Choisis le dossier d'installation (celui proposé convient), puis <strong>Installer</strong>.</span></li>
+    <li><span>Lance Ensō depuis le bureau, crée ton compte (e-mail, mot de passe, pseudo) et fais ton premier test.</span></li>
+  </ol>
+  <p class="avertissement">Windows peut afficher « Windows a protégé votre ordinateur ». C'est parce que l'installateur n'est pas signé par un certificat payant, pas parce qu'il est dangereux. Clique sur <kbd>Informations complémentaires</kbd> puis <kbd>Exécuter quand même</kbd>.</p>
+
+  <footer>
+    <p><a href="https://github.com/fslmpo/le-test-releases/releases">Toutes les versions</a></p>
+    <p>Cette page ne dépose aucun cookie et ne mesure pas ses visites.</p>
+    <p>Police Archivo (SIL Open Font License).</p>
+  </footer>
+</main>
+<script>
+  // Trouve l'installateur de la dernière version pour que le bouton le télécharge directement.
+  // Sans réponse de GitHub, le bouton mène à la page de la dernière version : il marche toujours.
+  fetch('https://api.github.com/repos/fslmpo/le-test-releases/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status) })
+    .then(function (rel) {
+      var exe = (rel.assets || []).filter(function (a) { return /^Enso-Setup-.*\.exe$/.test(a.name) })[0]
+      if (!exe) return
+      document.getElementById('telecharger').href = exe.browser_download_url
+      var mo = Math.round(exe.size / 1e6)
+      document.getElementById('details').textContent = 'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + mo + ' Mo · Gratuit · Windows 10 et 11'
+    })
+    .catch(function () {})
+</script>
+</body>
+</html>
